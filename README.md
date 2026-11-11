@@ -3,7 +3,7 @@
 Aplicación interna para tomar medidas de estores, cortinas y rieles en casa del
 cliente y generar un PDF por estancia, listo para enviar al proveedor.
 
-**Versión actual: v1.3.6**
+**Versión actual: v1.3.7**
 
 ---
 
@@ -74,3 +74,4 @@ datos de clientes. Al pulsar «Empezar un trabajo nuevo» se borra lo que hubier
 | v1.3.4 | (entregada, no publicada) Cabecera de estancia solo con número, nombre y flecha; Duplicar y Borrar pasan a la primera línea del cuerpo. Con la letra grande en móvil, los botones tapaban el nombre y se salían del recuadro. |
 | v1.3.5 | Entregada, no publicada. Consolida los cambios de v1.3.4, corrige el README al repositorio real `evamediciones` y deja `validador.js` solo en Drive. |
 | v1.3.6 | PDF de Cortina o visillo: ANCHO MECANISMO y ALTO SUELO/TECHO pasan debajo de METROS DE TELA, en ese orden, según corrección de Miguel del 25/09/2026. |
+| v1.3.7 | PDF: las OBSERVACIONES pasan justo debajo de las líneas del artículo, antes de los recuadros (medidas de la enagua, tejido), según indicación de Miguel del 11/11/2026 sobre una hoja de enagua. Supuesto anotado: se aplica a todos los artículos, porque la hoja es la misma para todos. El borrador `.txt` no cambia. |

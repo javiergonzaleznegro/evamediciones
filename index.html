@@ -293,7 +293,7 @@
 
     .p-extra{ font-size:13.5pt; margin:0 0 5pt; }
     .p-obs{
-      margin-top:9pt; padding-top:6pt; border-top:1pt solid var(--linea);
+      margin:0 0 12pt; padding-top:6pt; border-top:1pt solid var(--linea);
       font-size:13pt; color:var(--tinta);
     }
     .p-obs b{ font-size:11pt; text-transform:uppercase; color:var(--gris); }
@@ -386,7 +386,7 @@
 
     <hr class="sep">
     <button type="button" id="btnNuevo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 4v6h-6"/></svg>Empezar un trabajo nuevo</button>
-    <p class="version">Toma de medidas · v1.3.6</p>
+    <p class="version">Toma de medidas · v1.3.7</p>
   </div>
 </main>
 
@@ -1336,10 +1336,12 @@
           '<div class="p-estancia">' + esc(e.estancia || "—") + "</div>" +
           esquema +
           '<div class="p-lineas">' + lineas.join("") + "</div>" +
+          /* Miguel (11/11/2026): observaciones justo debajo de las líneas
+             del artículo, antes de los recuadros. */
+          (e.obs ? '<div class="p-obs"><b>Observaciones:</b> ' + esc(e.obs) + "</div>" : "") +
           destacados +
           tejidoBox +
           extras +
-          (e.obs ? '<div class="p-obs"><b>Observaciones:</b> ' + esc(e.obs) + "</div>" : "") +
           '<div class="p-pie">' +
             "<span>" + esc(t.cliente) +
               (t.telefono ? " · " + esc(t.telefono) : "") +

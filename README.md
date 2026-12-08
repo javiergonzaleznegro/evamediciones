@@ -3,7 +3,7 @@
 Aplicación interna para tomar medidas de estores, cortinas y rieles en casa del
 cliente y generar un PDF por estancia, listo para enviar al proveedor.
 
-**Versión actual: v1.3.7**
+**Versión actual: v1.3.9**
 
 ---
 
@@ -75,3 +75,5 @@ datos de clientes. Al pulsar «Empezar un trabajo nuevo» se borra lo que hubier
 | v1.3.5 | Entregada, no publicada. Consolida los cambios de v1.3.4, corrige el README al repositorio real `evamediciones` y deja `validador.js` solo en Drive. |
 | v1.3.6 | PDF de Cortina o visillo: ANCHO MECANISMO y ALTO SUELO/TECHO pasan debajo de METROS DE TELA, en ese orden, según corrección de Miguel del 25/09/2026. |
 | v1.3.7 | PDF: las OBSERVACIONES pasan justo debajo de las líneas del artículo, antes de los recuadros (medidas de la enagua, tejido), según indicación de Miguel del 11/11/2026 sobre una hoja de enagua. Supuesto anotado: se aplica a todos los artículos, porque la hoja es la misma para todos. El borrador `.txt` no cambia. |
+| v1.3.8 | Enagua de capa (07/12/2026): alto de la enagua = alto de la mesa − 3 cm (antes − 2), y las medidas bajan con él: medida de la mesa + 2 × alto de la enagua (= 2 × alto de la mesa − 6 cm; antes − 4). La fórmula vive en un solo sitio. Supuesto anotado: el alto de la enagua con − 3 también se muestra en las de machos, como antes el − 2; sus medidas siguen sin fórmula. Tapa ovalada: lados largos rectos y cortos en semicírculo (antes, óvalo). La redonda no cambia. |
+| v1.3.9 | Enagua de machos (08/12/2026): el alto de la enagua sigue siendo alto de la mesa − 2 cm; solo la de capa resta 3. Anula el supuesto de v1.3.8. La v1.3.8 llegó a Drive pero no se publicó. |

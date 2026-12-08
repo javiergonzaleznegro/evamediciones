@@ -386,7 +386,7 @@
 
     <hr class="sep">
     <button type="button" id="btnNuevo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 4v6h-6"/></svg>Empezar un trabajo nuevo</button>
-    <p class="version">Toma de medidas · v1.3.7</p>
+    <p class="version">Toma de medidas · v1.3.9</p>
   </div>
 </main>
 
@@ -580,7 +580,7 @@
       <span class="calculo-val calculo-alto">—</span>
       <span class="calculo-tit" style="margin-top:0.5rem">Medidas de la enagua</span>
       <span class="calculo-val calculo-med">—</span>
-      <span class="calculo-nota">Alto de la enagua = alto de la mesa − 2 cm · Medidas (capa) = medida de la mesa + 2 × alto de la mesa − 4 cm</span>
+      <span class="calculo-nota">Alto de la enagua = alto de la mesa − 3 cm (capa) o − 2 cm (machos) · Medidas (capa) = medida de la mesa + 2 × alto de la enagua</span>
     </div>
 
     <div class="esquema" data-para="estor nochedia veneciano varilla cortina visillo vertical enagua otro">
@@ -858,13 +858,14 @@
   }
   function altoEnaguaDe(e){
     var alto = parseFloat(e.altoMesa);
-    return alto > 2 ? alto - 2 : NaN;
+    var resta = e.tipoEnagua === "De machos" ? 2 : 3;   /* 08/12/2026: capa − 3 cm; machos sigue con − 2 cm */
+    return alto > resta ? alto - resta : NaN;
   }
   function calculoEnagua(e){
     if(e.tipoEnagua !== "De capa") return null;
-    var alto = parseFloat(e.altoMesa), a = parseFloat(e.mesaAncho), l = parseFloat(e.mesaLargo);
-    if(!(alto > 0) || !(a > 0)) return null;
-    var extra = 2 * alto - 4;
+    var altoE = altoEnaguaDe(e), a = parseFloat(e.mesaAncho), l = parseFloat(e.mesaLargo);
+    if(!(altoE > 0) || !(a > 0)) return null;
+    var extra = 2 * altoE;   /* medidas (capa) = medida de la mesa + 2 × alto de la enagua */
     if(e.forma === "Redonda" || e.forma === "Cuadrada") return {a: a + extra, h: a + extra};
     if(!(l > 0)) return null;
     return {a: a + extra, h: l + extra};
@@ -932,8 +933,11 @@
 
     /* forma */
     var fill = 'fill="' + SUAVE + '" stroke="' + TINTA + '" stroke-width="2"';
-    if(d.forma === "Redonda" || d.forma === "Ovalada"){
+    if(d.forma === "Redonda"){
       s.push('<ellipse cx="' + xm + '" cy="' + ym + '" rx="' + (w/2) + '" ry="' + (ht/2) + '" ' + fill + '/>');
+    }else if(d.forma === "Ovalada"){ /* lados largos rectos y cortos en semicírculo (07/12/2026) */
+      var ro = Math.min(w, ht) / 2;
+      s.push('<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + ht + '" rx="' + ro + '" ry="' + ro + '" ' + fill + '/>');
     }else if(d.forma === "Canto romo"){
       var rr = Math.round(Math.min(w, ht) * 0.16);
       s.push('<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + ht + '" rx="' + rr + '" ' + fill + '/>');
